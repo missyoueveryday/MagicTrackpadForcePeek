@@ -42,6 +42,7 @@ Native Windows 11 Fluent Design with Mica backdrop and system accent color:
 - **Hardware**: Apple Magic Trackpad 2 / 3 (Bluetooth or USB-C)
 - **Driver**: [MagicTrackpad2ForWindows](https://github.com/vitoplantamura/MagicTrackpad2ForWindows) **v2.3+** with `AllowNonAdminAccess` enabled (required for non-admin user-mode haptic actuation)
 - **Optional**: [Microsoft PowerToys](https://github.com/microsoft/PowerToys) (with Peek enabled for file quick-preview)
+- **Important (for 3- & 4-Finger Force Click)**: Disable Windows' built-in three-finger and four-finger tap actions to avoid conflicts — go to **Settings → Bluetooth & devices → Touchpad → Three-finger gestures / Four-finger gestures → Taps → Nothing**.
 
 ---
 

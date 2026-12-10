@@ -42,6 +42,7 @@ Windows 11（ARM64 / x64）下 Apple Magic Trackpad 的 **Force Click 重按增�
 - **硬件**：Apple Magic Trackpad 2 / 3（蓝牙或 USB-C）
 - **驱动**：已安装 [MagicTrackpad2ForWindows](https://github.com/vitoplantamura/MagicTrackpad2ForWindows) **v2.3+**，并在驱动设置中开启 `AllowNonAdminAccess`（允许非管理员进程通过 `\\.\AmtPtpHapticDeviceUm` 驱动马达）
 - **可选**：[Microsoft PowerToys](https://github.com/microsoft/PowerToys)（启用 Peek 模块用于文件重按预览）
+- **注意（使用三指 / 四指重按前必看）**：需要关闭 Windows 系统默认的三指、四指轻击功能以免触发冲突——前往 **设置 → 蓝牙和其他设备 → 触控板 → 三指手势 / 四指手势 → 轻击 → 设为「无操作」**。
 
 ---
 
