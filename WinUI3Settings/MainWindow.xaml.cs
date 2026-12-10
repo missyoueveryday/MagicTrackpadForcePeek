@@ -164,7 +164,7 @@ namespace TrackpadSettingsWinUI
 
             // Embedded Direct3D 11 GPU Visualizer (initialize BEFORE selecting first NavView tab!)
             _gpuSurface = new GpuTrackpadSurface(hWnd);
-            _gpuSurface.Failed += err => DispatcherQueue.TryEnqueue(() => SetStatus("GPU 渲染器提示：" + err));
+            _gpuSurface.Failed += err => DispatcherQueue.TryEnqueue(() => SetStatus(L10n.T("GPU 渲染器提示：", "GPU renderer notice: ") + err));
             _liveReader = new TrackpadLiveReader(hWnd);
             _liveReader.FrameReceived += frame =>
             {
@@ -251,6 +251,7 @@ namespace TrackpadSettingsWinUI
             _initializing = false;
             NavView.SelectedItem = NavView.MenuItems[0];
             UpdateSliderLabels();
+            ApplyLanguage();
 
             RefreshStatus();
             _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
@@ -339,14 +340,18 @@ namespace TrackpadSettingsWinUI
         {
             var f = _latestFrame;
             int th = (int)Math.Round(SlForceTh.Value);
-            TxtLiveSummary.Text = $"按键={(f.ButtonDown ? "按下" : "抬起")} · 触点={f.TouchCount} · 总压力={f.SensorForce}";
+            TxtLiveSummary.Text = L10n.T(
+                $"按键={(f.ButtonDown ? "按下" : "抬起")} · 触点={f.TouchCount} · 总压力={f.SensorForce}",
+                $"Button={(f.ButtonDown ? "Down" : "Up")} · Contacts={f.TouchCount} · Force={f.SensorForce}");
             PbLiveForce.Maximum = Math.Max(260, th + 100);
             PbLiveForce.Value = Math.Min(PbLiveForce.Maximum, f.SensorForce);
-            TxtLiveForce.Text = $"{f.SensorForce} / 阈值 {th}";
+            TxtLiveForce.Text = L10n.T($"{f.SensorForce} / 阈值 {th}", $"{f.SensorForce} / Th {th}");
 
             if (f.TouchCount == 0)
             {
-                TxtLiveFingers.Text = "未检测到手指（将手指放在妙控板上，轻触 / 单击 / 用力重按可实时查看 3D 凹陷与重按冲击波）";
+                TxtLiveFingers.Text = L10n.T(
+                    "未检测到手指（将手指放在妙控板上，轻触 / 单击 / 用力重按可实时查看 3D 凹陷与重按冲击波）",
+                    "No fingers detected (touch, click, or Force Click on your Magic Trackpad to view live 3D deformation and shockwaves)");
                 return;
             }
 
@@ -355,8 +360,12 @@ namespace TrackpadSettingsWinUI
             {
                 var c = f.Fingers[i];
                 if (!c.Active) continue;
-                string state = c.Pressure >= th ? "★ 重按蓄力!" : (f.ButtonDown ? "物理单击" : "轻触");
-                sb.AppendLine($"手指 #{c.Id,-2} | 压力: {c.Pressure,3}/253 | 面积: {c.Width,3}×{c.Height,-3} | 坐标: ({c.X,4}, {c.Y,4}) | {state}");
+                string state = c.Pressure >= th
+                    ? L10n.T("★ 重按蓄力!", "★ FORCE CLICK!")
+                    : (f.ButtonDown ? L10n.T("物理单击", "Click") : L10n.T("轻触", "Touch"));
+                sb.AppendLine(L10n.T(
+                    $"手指 #{c.Id,-2} | 压力: {c.Pressure,3}/253 | 面积: {c.Width,3}×{c.Height,-3} | 坐标: ({c.X,4}, {c.Y,4}) | {state}",
+                    $"Finger #{c.Id,-2} | Force: {c.Pressure,3}/253 | Area: {c.Width,3}×{c.Height,-3} | Pos: ({c.X,4}, {c.Y,4}) | {state}"));
             }
             TxtLiveFingers.Text = sb.ToString().TrimEnd();
         }
@@ -421,13 +430,13 @@ namespace TrackpadSettingsWinUI
                 DriverRegistry.Save(_drv);
                 DriverControl.ReloadDrivers(out string detail);
                 UpdateUndoButtons();
-                SetStatus("驱动设置已应用：" + detail);
+                SetStatus(L10n.T("驱动设置已应用：", "Driver settings applied: ") + detail);
             }
             catch (Exception ex)
             {
                 if (_drvUndoStack.Count > 0) _drvUndoStack.Pop();
                 UpdateUndoButtons();
-                SetStatus("驱动写入失败：" + ex.Message);
+                SetStatus(L10n.T("驱动写入失败：", "Failed to save driver settings: ") + ex.Message);
             }
         }
 
@@ -452,12 +461,12 @@ namespace TrackpadSettingsWinUI
             if (HasUnsavedDriverChanges())
             {
                 SyncDriverControlsFromModel();
-                SetStatus("已撤销驱动页未保存的调整，恢复到当前生效设置");
+                SetStatus(L10n.T("已撤销驱动页未保存的调整，恢复到当前生效设置", "Reverted unsaved driver changes"));
                 return;
             }
             if (_drvUndoStack.Count == 0)
             {
-                SetStatus("驱动页当前没有未保存的修改");
+                SetStatus(L10n.T("驱动页当前没有未保存的修改", "No unsaved driver changes"));
                 return;
             }
             try
@@ -467,11 +476,11 @@ namespace TrackpadSettingsWinUI
                 DriverRegistry.Save(_drv);
                 DriverControl.ReloadDrivers(out string detail);
                 UpdateUndoButtons();
-                SetStatus("已回退到上一次应用的驱动设置：" + detail);
+                SetStatus(L10n.T("已回退到上一次应用的驱动设置：", "Rolled back to previous driver settings: ") + detail);
             }
             catch (Exception ex)
             {
-                SetStatus("撤销驱动失败：" + ex.Message);
+                SetStatus(L10n.T("撤销驱动失败：", "Undo failed: ") + ex.Message);
             }
         }
 
@@ -519,13 +528,13 @@ namespace TrackpadSettingsWinUI
 
                 _cfg.Save(_cfgPath);
                 UpdateUndoButtons();
-                SetStatus("扩展设置已保存到 config.json（后台 2 秒内自动热重载生效）");
+                SetStatus(L10n.T("扩展设置已保存到 config.json（后台 2 秒内自动热重载生效）", "Settings saved to config.json (daemon hot-reloads within 2s)"));
             }
             catch (Exception ex)
             {
                 if (_cfgUndoStack.Count > 0) _cfgUndoStack.Pop();
                 UpdateUndoButtons();
-                SetStatus("保存 config.json 失败：" + ex.Message);
+                SetStatus(L10n.T("保存 config.json 失败：", "Failed to save config.json: ") + ex.Message);
             }
         }
 
@@ -569,12 +578,12 @@ namespace TrackpadSettingsWinUI
             if (HasUnsavedConfigChanges())
             {
                 SyncDaemonControlsFromModel();
-                SetStatus("已撤销未保存的调整，恢复到当前 config.json 设置");
+                SetStatus(L10n.T("已撤销未保存的调整，恢复到当前 config.json 设置", "Reverted unsaved changes to current config.json"));
                 return;
             }
             if (_cfgUndoStack.Count == 0)
             {
-                SetStatus("当前没有未保存的修改");
+                SetStatus(L10n.T("当前没有未保存的修改", "No unsaved changes"));
                 return;
             }
             try
@@ -583,11 +592,11 @@ namespace TrackpadSettingsWinUI
                 SyncDaemonControlsFromModel();
                 _cfg.Save(_cfgPath);
                 UpdateUndoButtons();
-                SetStatus("已回退到上一次保存的扩展设置（后台 2 秒内自动恢复）");
+                SetStatus(L10n.T("已回退到上一次保存的扩展设置（后台 2 秒内自动恢复）", "Rolled back to previous saved settings (hot-reloads within 2s)"));
             }
             catch (Exception ex)
             {
-                SetStatus("撤销失败：" + ex.Message);
+                SetStatus(L10n.T("撤销失败：", "Undo failed: ") + ex.Message);
             }
         }
 
@@ -651,12 +660,33 @@ namespace TrackpadSettingsWinUI
             UpdateSliderLabels();
         }
 
+        private void BtnLang_Click(object sender, RoutedEventArgs e)
+        {
+            L10n.IsChinese = !L10n.IsChinese;
+            ApplyLanguage();
+        }
+
+        private void ApplyLanguage()
+        {
+            Title = L10n.T("Magic Trackpad 统一设置中心", "Magic Trackpad Settings Center");
+            L10n.Apply(Content);
+            BtnLang.Content = L10n.IsChinese ? "EN" : "中文";
+            UpdateUndoButtons();
+            RefreshStatus();
+            RenderLiveTelemetry();
+            SetStatus(L10n.T("就绪（保存扩展设置后后台 2 秒内热重载生效）", "Ready (saved settings hot-reload in the background within 2s)"));
+        }
+
         private void UpdateUndoButtons()
         {
             BtnUndoDriver.IsEnabled = true;
-            BtnUndoDriver.Content = _drvUndoStack.Count > 0 ? $"撤销修改 ({_drvUndoStack.Count})" : "撤销未保存修改";
+            BtnUndoDriver.Content = _drvUndoStack.Count > 0
+                ? L10n.T($"撤销修改 ({_drvUndoStack.Count})", $"Undo ({_drvUndoStack.Count})")
+                : L10n.T("撤销未保存修改", "Undo Unsaved Changes");
             BtnUndoConfig.IsEnabled = true;
-            BtnUndoConfig.Content = _cfgUndoStack.Count > 0 ? $"撤销修改 ({_cfgUndoStack.Count})" : "撤销未保存修改";
+            BtnUndoConfig.Content = _cfgUndoStack.Count > 0
+                ? L10n.T($"撤销修改 ({_cfgUndoStack.Count})", $"Undo ({_cfgUndoStack.Count})")
+                : L10n.T("撤销未保存修改", "Undo Unsaved Changes");
         }
 
         private void BtnRefresh_Click(object sender, RoutedEventArgs e) => RefreshStatus();
@@ -677,8 +707,8 @@ namespace TrackpadSettingsWinUI
 
             var procs = Process.GetProcessesByName("TrackpadForcePeek");
             TxtServiceStatus.Text = procs.Length > 0
-                ? $"当前状态：运行中（PID = {procs[0].Id}）"
-                : "当前状态：未运行";
+                ? L10n.T($"当前状态：运行中（PID = {procs[0].Id}）", $"Status: Running (PID = {procs[0].Id})")
+                : L10n.T("当前状态：未运行", "Status: Stopped");
         }
 
         private void BtnStartDaemon_Click(object s, RoutedEventArgs e) { StartDaemon(); RefreshStatus(); }
@@ -708,9 +738,11 @@ namespace TrackpadSettingsWinUI
                 if (k == null) return;
                 if (TsStartup.IsOn) k.SetValue("TrackpadForcePeek", $"\"{_daemonExe}\"");
                 else k.DeleteValue("TrackpadForcePeek", false);
-                SetStatus(TsStartup.IsOn ? "已开启开机无感自启" : "已关闭开机自启");
+                SetStatus(TsStartup.IsOn
+                    ? L10n.T("已开启开机无感自启", "Auto-start at logon enabled")
+                    : L10n.T("已关闭开机自启", "Auto-start at logon disabled"));
             }
-            catch (Exception ex) { SetStatus("修改自启失败：" + ex.Message); }
+            catch (Exception ex) { SetStatus(L10n.T("修改自启失败：", "Failed to update auto-start: ") + ex.Message); }
         }
 
         private bool IsStartupEnabled()

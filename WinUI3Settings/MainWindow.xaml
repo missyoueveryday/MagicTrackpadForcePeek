@@ -75,7 +75,14 @@
                             <TextBlock x:Name="TxtBattery" Text="正在读取电量..." FontSize="12.5" FontWeight="SemiBold" />
                         </StackPanel>
                         <ProgressBar x:Name="PbBattery" Minimum="0" Maximum="100" Value="0" Visibility="Collapsed" />
-                        <Button Content="刷新状态" Click="BtnRefresh_Click" HorizontalAlignment="Stretch" Padding="8,4" FontSize="12" />
+                        <Grid ColumnSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Content="刷新状态" Click="BtnRefresh_Click" HorizontalAlignment="Stretch" Padding="8,4" FontSize="12" />
+                            <Button x:Name="BtnLang" Grid.Column="1" Content="EN" Click="BtnLang_Click" Padding="10,4" FontSize="12" ToolTipService.ToolTip="Switch Language / 切换语言" />
+                        </Grid>
                     </StackPanel>
                 </Border>
             </NavigationView.PaneFooter>

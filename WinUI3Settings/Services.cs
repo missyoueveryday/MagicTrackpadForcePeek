@@ -117,20 +117,20 @@ namespace TrackpadSettingsWinUI
         {
             bool btOk = SendBtIoctl(IOCTL_RELOAD_SETTINGS, out _, false);
             bool usbOk = SendUsbCmd(0x00, out _);
-            if (btOk && usbOk) { detail = "蓝牙 + USB 驱动已即时重载"; return true; }
-            if (btOk) { detail = "蓝牙驱动已即时重载"; return true; }
-            if (usbOk) { detail = "USB 驱动已即时重载"; return true; }
-            detail = "注册表已保存（重连触控板后自动生效）";
+            if (btOk && usbOk) { detail = L10n.T("蓝牙 + USB 驱动已即时重载", "Bluetooth + USB drivers reloaded"); return true; }
+            if (btOk) { detail = L10n.T("蓝牙驱动已即时重载", "Bluetooth driver reloaded"); return true; }
+            if (usbOk) { detail = L10n.T("USB 驱动已即时重载", "USB driver reloaded"); return true; }
+            detail = L10n.T("注册表已保存（重连触控板后自动生效）", "Registry saved (reconnect trackpad to apply)");
             return false;
         }
 
         public static (bool connected, string text, int percent) ReadBatteryStatus()
         {
             if (SendBtIoctl(IOCTL_GET_BATTERY, out uint val, true))
-                return (true, $"蓝牙已连接 · {val}%", (int)val);
+                return (true, L10n.T($"蓝牙已连接 · {val}%", $"Bluetooth · {val}%"), (int)val);
             if (SendUsbCmd(0x01, out val))
-                return (true, $"USB 已连接 · {val}%", (int)val);
-            return (false, "未读取到电量", -1);
+                return (true, L10n.T($"USB 已连接 · {val}%", $"USB · {val}%"), (int)val);
+            return (false, L10n.T("未读取到电量", "Battery unavailable"), -1);
         }
 
         public static bool TestHaptic(uint strength)
