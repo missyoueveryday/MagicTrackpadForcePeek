@@ -1,0 +1,26 @@
+# Build outputs & binaries
+*.exe
+*.dll
+*.pdb
+*.lnk
+*.old
+*.user
+*.suo
+.vs/
+
+# WinUI 3 build / publish directories
+WinUI3Settings/bin/
+WinUI3Settings/obj/
+WinUI3Settings/out*/
+WinUI3Settings/publish*/
+
+# Legacy WinForms settings tool (superseded by WinUI3Settings)
+TrackpadSettings.cs
+TrackpadSettings.manifest
+
+# Keep only the HLSL shaders & license from MagicTrackpadVisualizer
+MagicTrackpadVisualizer/*
+!MagicTrackpadVisualizer/LICENSE
+!MagicTrackpadVisualizer/src/
+MagicTrackpadVisualizer/src/*
+!MagicTrackpadVisualizer/src/Shaders/
