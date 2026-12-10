@@ -72,6 +72,46 @@ dotnet build WinUI3Settings\TrackpadSettingsWinUI.csproj -c Release -p:Platform=
 
 ---
 
+## Secondary Development (Adding New Features)
+
+The project is intentionally kept simple and modular so you can easily add your own Force Click actions, multi-finger gestures, or UI settings.
+
+### Project Structure
+- `TrackpadForcePeek.cs` — Self-contained background daemon:
+  - `AppConfig` — JSON config fields & hot-reload parser
+  - `HapticEngine` — Non-blocking Taptic Engine actuation queue (`\\.\AmtPtpHapticDeviceUm` for Bluetooth, named pipe for USB)
+  - `TrackpadWindow.HandleReport()` — Raw Input HID parser (`btnDown`, `touchingCount`, `pressure`, centroid `avgX`/`avgY`) & Force Click state machines
+  - `TrackpadWindow.GetForegroundContext()` / `HandleForceClick()` — Context-aware single-finger Force Click dispatcher
+  - `TrackpadWindow.HandleMultiFingerHaptics()` — Multi-finger swipe, tap, and pinch-to-zoom haptic logic
+- `WinUI3Settings/` — WinUI 3 Unified Settings Center:
+  - `Services.cs` — Driver registry/IOCTL bridge & `ForcePeekConfig` (`config.json` load/save)
+  - `MainWindow.xaml` / `MainWindow.xaml.cs` — Fluent UI pages and bindings
+  - `Localization.cs` — Chinese/English string map (`ZhToEn`)
+  - `LiveVisualizer.cs` / `GpuTrackpadSurface.cs` — Raw Input live reader & Direct3D 11 HLSL renderer
+
+### How to Add a New Feature
+
+1. **Add a context-aware Single-Finger Force Click action** (e.g., `F12` Go to Definition in VS Code, or toggle Always-on-Top on titlebars):
+   - Add a new enum entry to `ForegroundContext` in `TrackpadForcePeek.cs`.
+   - Detect the target process/window/cursor inside `GetForegroundContext()`.
+   - Dispatch your action (e.g. `SendShortcut(...)` + `_haptic.Fire(...)`) inside `HandleForceClick()`.
+
+2. **Add a new Multi-Finger Force Click or Gesture**:
+   - Add your toggle/threshold fields to `AppConfig` and `AppConfig.Load()` in `TrackpadForcePeek.cs` (and add defaults to `config.json`).
+   - Implement the trigger logic in `HandleReport()` (using `btnDown`, `touchingCount`, `pressure`) or `HandleMultiFingerHaptics()` (using centroid `avgX`, `avgY`).
+   - Recompile `TrackpadForcePeek.exe` with `csc.exe` (takes ~1 second).
+
+3. **Expose the new setting in the WinUI 3 Settings Center** *(optional)*:
+   - Add the same fields to `ForcePeekConfig` (`Load` and `Save`) in `WinUI3Settings/Services.cs`.
+   - Add controls (`ToggleSwitch` / `Slider`) in `WinUI3Settings/MainWindow.xaml` and bind them in `MainWindow.xaml.cs` (`SyncDaemonControlsFromModel`, `BtnSaveConfig_Click`, `HasUnsavedConfigChanges`).
+   - Add English translations for any new UI labels in `WinUI3Settings/Localization.cs` (`ZhToEn`).
+
+4. **Custom Taptic Engine Waveforms**:
+   - Waveforms are 24-bit hex values `0xDDSSMM` (`MM` = main pulse `0x00–0x50`, `SS` = sharpness `0x00–0x20`, `DD` = low-freq depth `0x00–0x40`).
+   - Call `_haptic.Fire(0x08081E)` (or use presets like `HapticEngine.Tick`, `Soft`, `Light`, `Medium`, `Firm`, `Strong`, `Heavy`).
+
+---
+
 ## Credits & License
 
 - **Underlying Precision Touchpad Driver & Haptic Interface**: [vitoplantamura/MagicTrackpad2ForWindows](https://github.com/vitoplantamura/MagicTrackpad2ForWindows)

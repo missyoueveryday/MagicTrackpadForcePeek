@@ -72,6 +72,46 @@ dotnet build WinUI3Settings\TrackpadSettingsWinUI.csproj -c Release -p:Platform=
 
 ---
 
+## 二次开发指南（如何新增功能）
+
+项目结构刻意保持极简、单文件无第三方依赖（后台进程部分），非常方便按自己的习惯扩展新的重按动作、手势震动或设置项。
+
+### 核心代码结构
+- `TrackpadForcePeek.cs` — 独立的后台守护进程：
+  - `AppConfig`：`config.json` 配置项定义与热重载解析
+  - `HapticEngine`：非阻塞 Taptic Engine 震动队列（蓝牙走 `\\.\AmtPtpHapticDeviceUm`，USB 走命名管道）
+  - `TrackpadWindow.HandleReport()`：Raw Input HID 报告解析（`btnDown`、`touchingCount`、`pressure`、质心 `avgX`/`avgY`）以及单指/三指/四指重按状态机
+  - `TrackpadWindow.GetForegroundContext()` / `HandleForceClick()`：单指重按的场景识别与分发
+  - `TrackpadWindow.HandleMultiFingerHaptics()`：多指滑动、轻点、双指捏合震动逻辑
+- `WinUI3Settings/` — WinUI 3 统一设置中心：
+  - `Services.cs`：驱动注册表/IOCTL 通信与 `ForcePeekConfig`（`config.json` 读写）
+  - `MainWindow.xaml` / `MainWindow.xaml.cs`：界面布局与控件绑定
+  - `Localization.cs`：中/英双语文案映射表（`ZhToEn`）
+  - `LiveVisualizer.cs` / `GpuTrackpadSurface.cs`：实时触控读取器与 Direct3D 11 HLSL 渲染器
+
+### 新增功能的常见步骤
+
+1. **新增单指重按的场景动作**（例如：在 VS Code 里重按发 `F12` 跳转定义、在窗口标题栏重按置顶窗口）：
+   - 在 `TrackpadForcePeek.cs` 的 `ForegroundContext` 枚举里新增一个场景类型；
+   - 在 `GetForegroundContext()` 里根据进程名、窗口类名或光标类型判断并返回该场景；
+   - 在 `HandleForceClick()` 里加上对应的触发分支（调用 `_haptic.Fire(...)` + `SendShortcut(...)` 或 Win32 API）。
+
+2. **新增多指重按或手势震动**：
+   - 在 `AppConfig` 及 `AppConfig.Load()` 中添加新开关/阈值字段（并在 `config.json` 中补上默认值）；
+   - 在 `HandleReport()`（判断 `btnDown`、`touchingCount`、`pressure`）或 `HandleMultiFingerHaptics()`（基于质心 `avgX`/`avgY`）中编写触发状态机；
+   - 用 `csc.exe` 重编译 `TrackpadForcePeek.exe`（约 1 秒完成）。
+
+3. **把新配置接入 WinUI 3 设置中心**（可选）：
+   - 在 `WinUI3Settings/Services.cs` 的 `ForcePeekConfig`（`Load` / `Save`）中同步添加字段；
+   - 在 `WinUI3Settings/MainWindow.xaml` 添加 `ToggleSwitch` / `Slider` 控件，并在 `MainWindow.xaml.cs` 的 `SyncDaemonControlsFromModel`、`BtnSaveConfig_Click`、`HasUnsavedConfigChanges` 中绑定；
+   - 在 `WinUI3Settings/Localization.cs` 的 `ZhToEn` 字典里补上新增文案的英文翻译。
+
+4. **自定义 Taptic 震动波形**：
+   - 波形编码为 24 位十六进制 `0xDDSSMM`（`MM` = 主脉冲 `0x00–0x50`，`SS` = 高频清脆度 `0x00–0x20`，`DD` = 低频余震 `0x00–0x40`）；
+   - 代码里直接调用 `_haptic.Fire(0x08081E)`，或使用内置预设 `HapticEngine.Tick` / `Soft` / `Light` / `Medium` / `Firm` / `Strong` / `Heavy`。
+
+---
+
 ## 致谢与协议（Credits & License）
 
 - **底层触控板驱动与用户态马达接口**：[vitoplantamura/MagicTrackpad2ForWindows](https://github.com/vitoplantamura/MagicTrackpad2ForWindows)
