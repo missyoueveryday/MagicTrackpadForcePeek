@@ -76,6 +76,6 @@ dotnet build WinUI3Settings\TrackpadSettingsWinUI.csproj -c Release -p:Platform=
 
 - **底层触控板驱动与用户态马达接口**：[vitoplantamura/MagicTrackpad2ForWindows](https://github.com/vitoplantamura/MagicTrackpad2ForWindows)
 - **实时视图内嵌的 HLSL 着色器**（`MagicTrackpadVisualizer/src/Shaders/*.hlsl`）：[casab/MagicTrackpadVisualizer](https://github.com/casab/MagicTrackpadVisualizer)（GPLv2）
-- **AI 协作开发**：**Antigravity**（Google DeepMind）
+- **AI 协作开发**：**Antigravity**（Google DeepMind）—— *注：WinUI 3 设置中心的 UI 由 Antigravity 编写，偶尔可能会出现一些奇怪的 UI 小 bug，欢迎提 Issue 或 PR 一起完善！*
 
 本项目遵循 **GNU General Public License v2.0（GPLv2）** 开源协议，详见 [LICENSE](LICENSE)。

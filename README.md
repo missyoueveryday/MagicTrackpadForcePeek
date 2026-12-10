@@ -76,6 +76,6 @@ dotnet build WinUI3Settings\TrackpadSettingsWinUI.csproj -c Release -p:Platform=
 
 - **Underlying Precision Touchpad Driver & Haptic Interface**: [vitoplantamura/MagicTrackpad2ForWindows](https://github.com/vitoplantamura/MagicTrackpad2ForWindows)
 - **Embedded HLSL GPU Shaders** (`MagicTrackpadVisualizer/src/Shaders/*.hlsl`): [casab/MagicTrackpadVisualizer](https://github.com/casab/MagicTrackpadVisualizer) (GPLv2)
-- **Co-developed with**: **Antigravity** (Google DeepMind's agentic AI coding assistant)
+- **Co-developed with**: **Antigravity** (Google DeepMind's agentic AI coding assistant) — *Note: the WinUI 3 Settings Center UI was written by Antigravity, so occasional quirky UI glitches may occur; issues and PRs are very welcome!*
 
 This project is licensed under the **GNU General Public License v2.0 (GPLv2)** — see [LICENSE](LICENSE) for details.
