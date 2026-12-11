@@ -138,7 +138,7 @@
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="52" />
+                                            <ColumnDefinition Width="105" />
                                         </Grid.ColumnDefinitions>
                                         <CheckBox x:Name="ChkStopPressure" Content="高压力锁定光标 (StopPressure)" Checked="StopToggle_Changed" Unchecked="StopToggle_Changed" VerticalAlignment="Center" />
                                         <Slider x:Name="SlStopPressure" Grid.Column="1" Minimum="10" Maximum="255" VerticalAlignment="Center" ValueChanged="SliderLabel_Changed" />
@@ -149,7 +149,7 @@
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="52" />
+                                            <ColumnDefinition Width="105" />
                                         </Grid.ColumnDefinitions>
                                         <CheckBox x:Name="ChkStopSize" Content="大面积锁定光标 (StopSize)" Checked="StopToggle_Changed" Unchecked="StopToggle_Changed" VerticalAlignment="Center" />
                                         <Slider x:Name="SlStopSize" Grid.Column="1" Minimum="10" Maximum="255" VerticalAlignment="Center" ValueChanged="SliderLabel_Changed" />
@@ -171,29 +171,29 @@
                             <Border Padding="20,16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                                 <StackPanel Spacing="10">
                                     <TextBlock Text="压感触发阈值与二段震动" Style="{StaticResource BodyStrongTextBlockStyle}" FontSize="15" />
-                                    <TextBlock Text="实测你的妙控板正常单击约 64~93，上限 253。推荐重按阈值 140~175。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12.5" />
+                                    <TextBlock Text="妙控板普通轻单击约 25%~37%（64~93），推荐重按阈值 55%~70%（140~175）；括号内为原始传感器读数。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12.5" />
 
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
                                         <TextBlock Text="单指重按触发力度" VerticalAlignment="Center" />
                                         <Slider x:Name="SlForceTh" Grid.Column="1" Minimum="80" Maximum="245" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="LblForceTh" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
                                         <TextBlock Text="重按复位力度" VerticalAlignment="Center" />
                                         <Slider x:Name="SlRelTh" Grid.Column="1" Minimum="40" Maximum="180" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="LblRelTh" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="防误触保持时长" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="重按确认时间" VerticalAlignment="Center" />
                                         <Slider x:Name="SlHoldMs" Grid.Column="1" Minimum="0" Maximum="150" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="LblHoldMs" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="允许微移容差" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="重按允许手指晃动" VerticalAlignment="Center" />
                                         <Slider x:Name="SlMaxMove" Grid.Column="1" Minimum="50" Maximum="600" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="LblMaxMove" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
@@ -229,21 +229,21 @@
                                     <TextBlock Text="单指复制 · 三指粘贴 · 四指剪贴板历史" Style="{StaticResource BodyStrongTextBlockStyle}" FontSize="15" />
                                     <ToggleSwitch x:Name="TsCopyPasteEn" Header="单指重按复制（有选中文字时自动 Ctrl+C，未选中不粘贴）" OnContent="开启" OffContent="关闭" />
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="复制检测延迟" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="复制响应等待" VerticalAlignment="Center" />
                                         <Slider x:Name="SlCopyDelay" Grid.Column="1" Minimum="35" Maximum="180" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="LblCopyDelay" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
                                     <ToggleSwitch x:Name="TsTfPasteEn" Header="三指重按直接粘贴 Ctrl+V（全选状态下直接覆盖替换，零右键冲突）" OnContent="开启" OffContent="关闭" />
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
                                         <TextBlock Text="三指重按触发力度" VerticalAlignment="Center" />
                                         <Slider x:Name="SlTfTh" Grid.Column="1" Minimum="100" Maximum="450" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="LblTfTh" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
                                     <ToggleSwitch x:Name="Ts4fClipEn" Header="四指重按唤起剪贴板历史 (Win+V)" OnContent="开启" OffContent="关闭" />
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
                                         <TextBlock Text="四指重按触发力度" VerticalAlignment="Center" />
                                         <Slider x:Name="Sl4fTh" Grid.Column="1" Minimum="100" Maximum="450" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="Lbl4fTh" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
@@ -263,20 +263,20 @@
                                     <ToggleSwitch x:Name="TsMfTap" Header="启用三指 / 四指轻点震动反馈" OnContent="开启" OffContent="关闭" />
 
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="三指首触弹出距离" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="三指首次触发滑动距离" VerticalAlignment="Center" />
                                         <Slider x:Name="Sl3Step" Grid.Column="1" Minimum="100" Maximum="500" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="Lbl3Step" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="三指连续切窗口步进" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="三指连续切窗口距离" VerticalAlignment="Center" />
                                         <Slider x:Name="Sl3Rep" Grid.Column="1" Minimum="120" Maximum="600" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="Lbl3Rep" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="三指额外冷却间隔" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="三指连续触发间隔" VerticalAlignment="Center" />
                                         <Slider x:Name="Sl3Cd" Grid.Column="1" Minimum="0" Maximum="300" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="Lbl3Cd" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
@@ -288,20 +288,20 @@
                                 <StackPanel Spacing="10">
                                     <TextBlock Text="四指手势（切换虚拟桌面）" Style="{StaticResource BodyStrongTextBlockStyle}" FontSize="15" />
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="四指首触距离" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="四指首次触发滑动距离" VerticalAlignment="Center" />
                                         <Slider x:Name="Sl4Step" Grid.Column="1" Minimum="100" Maximum="500" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="Lbl4Step" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="四指连续步进" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="四指连续切桌面距离" VerticalAlignment="Center" />
                                         <Slider x:Name="Sl4Rep" Grid.Column="1" Minimum="150" Maximum="700" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="Lbl4Rep" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="四指额外冷却间隔" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="四指连续触发间隔" VerticalAlignment="Center" />
                                         <Slider x:Name="Sl4Cd" Grid.Column="1" Minimum="0" Maximum="300" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="Lbl4Cd" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>
@@ -314,8 +314,8 @@
                                     <TextBlock Text="双指捏合缩放" Style="{StaticResource BodyStrongTextBlockStyle}" FontSize="15" />
                                     <ToggleSwitch x:Name="TsPinch" Header="启用双指捏合缩放刻度震动" OnContent="开启" OffContent="关闭" />
                                     <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
-                                        <TextBlock Text="捏合缩放每格步进" VerticalAlignment="Center" />
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175"/><ColumnDefinition Width="*"/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="双指捏合每格距离" VerticalAlignment="Center" />
                                         <Slider x:Name="SlPinchStep" Grid.Column="1" Minimum="150" Maximum="900" ValueChanged="SliderLabel_Changed" />
                                         <TextBlock x:Name="LblPinchStep" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" />
                                     </Grid>

@@ -56,9 +56,9 @@ namespace TrackpadSettingsWinUI
             header.Children.Add(btnTest);
             Children.Add(header);
 
-            _slMain = AddRow("主脉冲 (0-80)", 0, 80, out _txtMain);
-            _slSharp = AddRow("高频分量 (0-32)", 0, 32, out _txtSharp);
-            _slDeep = AddRow("低频余震 (0-64)", 0, 64, out _txtDeep);
+            _slMain = AddRow("震动强度", 0, 80, out _txtMain);
+            _slSharp = AddRow("清脆度", 0, 32, out _txtSharp);
+            _slDeep = AddRow("厚重感", 0, 64, out _txtDeep);
 
             Value = initial;
         }
@@ -68,7 +68,7 @@ namespace TrackpadSettingsWinUI
             var g = new Grid { ColumnSpacing = 10 };
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(110) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(82) });
 
             var t = new TextBlock { Text = label, FontSize = 12, Opacity = 0.75, VerticalAlignment = VerticalAlignment.Center };
             var sl = new Slider { Minimum = min, Maximum = max, StepFrequency = 1, VerticalAlignment = VerticalAlignment.Center };
@@ -86,9 +86,12 @@ namespace TrackpadSettingsWinUI
         {
             uint v = Value;
             _txtHex.Text = $"0x{v:X6}";
-            _txtMain.Text = (v & 0xFF).ToString();
-            _txtSharp.Text = ((v >> 8) & 0xFF).ToString();
-            _txtDeep.Text = ((v >> 16) & 0xFF).ToString();
+            uint mainV = v & 0xFF;
+            uint sharpV = (v >> 8) & 0xFF;
+            uint deepV = (v >> 16) & 0xFF;
+            _txtMain.Text = $"{(int)Math.Round(mainV * 100.0 / 80.0)}% ({mainV})";
+            _txtSharp.Text = $"{(int)Math.Round(sharpV * 100.0 / 32.0)}% ({sharpV})";
+            _txtDeep.Text = $"{(int)Math.Round(deepV * 100.0 / 64.0)}% ({deepV})";
         }
     }
 
@@ -376,25 +379,29 @@ namespace TrackpadSettingsWinUI
             UpdateSliderLabels();
         }
 
+        private const double HidUnitsPerMm = 7612.0 / 160.0;
+        private static string FmtMm(double raw) => $"{raw / HidUnitsPerMm:0.1} mm ({(int)Math.Round(raw)})";
+        private static string FmtPct(double raw, double maxRaw) => $"{(int)Math.Round(raw * 100.0 / maxRaw)}% ({(int)Math.Round(raw)})";
+
         private void UpdateSliderLabels()
         {
             if (LblStopPressure == null || LblPinchStep == null) return;
-            LblStopPressure.Text = ((int)Math.Round(SlStopPressure.Value)).ToString();
-            LblStopSize.Text = ((int)Math.Round(SlStopSize.Value)).ToString();
-            LblForceTh.Text = ((int)Math.Round(SlForceTh.Value)).ToString();
-            LblRelTh.Text = ((int)Math.Round(SlRelTh.Value)).ToString();
+            LblStopPressure.Text = FmtPct(SlStopPressure.Value, 255.0);
+            LblStopSize.Text = FmtPct(SlStopSize.Value, 255.0);
+            LblForceTh.Text = FmtPct(SlForceTh.Value, 253.0);
+            LblRelTh.Text = FmtPct(SlRelTh.Value, 253.0);
             LblHoldMs.Text = ((int)Math.Round(SlHoldMs.Value)) + " ms";
-            LblMaxMove.Text = ((int)Math.Round(SlMaxMove.Value)).ToString();
+            LblMaxMove.Text = FmtMm(SlMaxMove.Value);
             LblCopyDelay.Text = ((int)Math.Round(SlCopyDelay.Value)) + " ms";
-            LblTfTh.Text = ((int)Math.Round(SlTfTh.Value)).ToString();
-            Lbl4fTh.Text = ((int)Math.Round(Sl4fTh.Value)).ToString();
-            Lbl3Step.Text = ((int)Math.Round(Sl3Step.Value)).ToString();
-            Lbl3Rep.Text = ((int)Math.Round(Sl3Rep.Value)).ToString();
+            LblTfTh.Text = FmtPct(SlTfTh.Value, 450.0);
+            Lbl4fTh.Text = FmtPct(Sl4fTh.Value, 450.0);
+            Lbl3Step.Text = FmtMm(Sl3Step.Value);
+            Lbl3Rep.Text = FmtMm(Sl3Rep.Value);
             Lbl3Cd.Text = ((int)Math.Round(Sl3Cd.Value)) + " ms";
-            Lbl4Step.Text = ((int)Math.Round(Sl4Step.Value)).ToString();
-            Lbl4Rep.Text = ((int)Math.Round(Sl4Rep.Value)).ToString();
+            Lbl4Step.Text = FmtMm(Sl4Step.Value);
+            Lbl4Rep.Text = FmtMm(Sl4Rep.Value);
             Lbl4Cd.Text = ((int)Math.Round(Sl4Cd.Value)) + " ms";
-            LblPinchStep.Text = ((int)Math.Round(SlPinchStep.Value)).ToString();
+            LblPinchStep.Text = FmtMm(SlPinchStep.Value);
         }
 
         private void StopToggle_Changed(object sender, RoutedEventArgs e)
